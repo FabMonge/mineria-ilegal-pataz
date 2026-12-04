@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Minería ilegal en Pataz</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+/* Especial ECData · Minería ilegal en Pataz.
+   Mismo lenguaje del Observatorio de precios: fondo blanco, Helvetica Neue, titulares en Georgia,
+   separadores finos y sin cajas. Paleta: rojos de color-hex 1083086 y grises cálidos. */
+:root{
+  color-scheme:light;
+  --ink:#1f1d1a;--text:#33302b;--dark:#4a4741;--gray:#7a756b;--gray2:#a39d90;
+  --sand:#B8B2A3;--sand2:#c9c4b8;--line:#e4e1da;--hair:rgba(0,0,0,.14);
+  --rust:#d65442;--rust2:#d86a4a;--rust-light:#e9aaa1;--focus:#d65442;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:16px/1.5 "Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Portada (espacio vacío) */
+.cover-img{margin:0;background:#eeece8}
+.cover-placeholder{width:100%;aspect-ratio:16/9;max-height:720px;display:flex;align-items:center;justify-content:center;color:var(--gray2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+
+/* Encabezado */
+.special-header{max-width:760px;margin:44px auto 34px;padding-inline:16px;text-align:center}
+.kicker{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 22px}
+.kicker img{height:38px;width:auto;display:block}
+.kicker .sep{width:1px;height:30px;background:var(--sand)}
+.kicker .sec{font:700 15px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.headline{font:700 clamp(30px,5.4vw,46px)/1.12 Georgia,"Times New Roman",serif;color:var(--ink);margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.subheadline{font:400 clamp(18px,2.8vw,22px)/1.4 Georgia,serif;color:var(--dark);margin:0 auto;max-width:640px;text-wrap:balance}
+.header-divider{width:56px;height:3px;background:var(--rust);margin:22px auto 14px}
+.date-published{font-size:14px;color:var(--gray)}
+.publication-author{margin-top:2px;font-size:14px;color:var(--ink);font-weight:500}
+.social-share-container{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.social-btn{display:flex;justify-content:center;align-items:center;width:36px;height:36px;border-radius:50%;color:var(--dark);background:#f3f2ef;transition:background .15s,color .15s}
+.social-btn:hover{background:var(--ink);color:#fff}
+
+/* Texto */
+.story-text{max-width:680px;margin:0 auto;padding-inline:16px}
+.story-text p{font:400 19px/1.65 Georgia,"Times New Roman",serif;color:var(--text);margin:0 0 22px}
+.story-text p b{color:var(--ink);font-weight:700}
+.story-text p i{color:var(--ink)}
+.story-text p.qa-q{font:700 17px/1.45 "Helvetica Neue",Arial,sans-serif;color:var(--ink);margin:30px 0 10px}
+.story-sub{font:700 25px/1.25 Georgia,serif;color:var(--ink);margin:40px 0 14px;text-wrap:balance}
+
+/* Visualizaciones: sin cajas, separadas por un filete fino */
+.viz{max-width:792px;width:calc(100% - 32px);margin:44px auto 0;padding:26px 24px 22px;background:#f7f6f3;border-radius:3px}
+.viz--ancho{max-width:892px}
+.losers-header{margin:0 0 16px}
+.losers-title{font:700 22px/1.25 Georgia,serif;color:var(--ink);margin:0 0 6px;text-wrap:balance}
+.losers-subtitle{font-size:15px;color:var(--gray);margin:0;line-height:1.45}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--dark);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
+.legend i.dt{width:9px;height:9px;border-radius:50%}
+.legend i.ho{width:9px;height:9px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.6px var(--rust)}
+.panel-label{font-size:13px;color:var(--gray);margin:26px 0 0}
+.panel-label b{color:var(--ink);font-weight:700}
+.chart-box{width:100%;position:relative}
+.chart-box svg{display:block;width:100%;height:auto;overflow:visible}
+.ax text{fill:var(--gray);font:400 12px "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.ax path,.ax line{stroke:var(--sand2)}
+.grid line{stroke:var(--line)}.grid path{display:none}
+.vl{fill:var(--ink);font:700 12px "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.vl2{fill:var(--gray);font:400 11px "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.an{fill:var(--dark);font:400 12px "Helvetica Neue",Arial,sans-serif}
+.an .b{font-weight:700;fill:var(--ink)}
+.hit{fill:transparent;cursor:pointer}
+.ev .pb{transition:opacity .15s}
+.chart-box.hov .ev:not(.on) .pb{opacity:.22}
+.data-note{font-size:12px;color:var(--gray);max-width:760px;margin:14px auto 0;padding-inline:16px;line-height:1.5;text-align:center}
+.source-note{font-size:12px;color:var(--gray2);max-width:760px;margin:6px auto 40px;padding-inline:16px;line-height:1.5;text-align:center}
+
+/* Cronología: lista tipográfica con filetes, sin tarjetas */
+.tl{list-style:none;margin:26px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:24px;padding:18px 0 16px;border-top:1px solid var(--hair);transition:opacity .15s}
+.tl li:last-child{border-bottom:1px solid var(--hair)}
+.tl.hov li:not(.on){opacity:.35}
+.tl .when{margin:2px 0 0;line-height:1.15}
+.tl .when .m{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.tl .when .y{display:block;font:700 22px/1.1 Georgia,serif;color:var(--ink)}
+.tl .marks{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0 0;max-width:110px}
+.tl .marks i{display:block;width:7px;height:7px;border-radius:50%;background:var(--rust)}
+.tl .marks i.g{background:var(--gray2)}
+.tl .marks i.h{background:transparent;box-shadow:inset 0 0 0 1.4px var(--rust)}
+.tl .marks svg{display:block}
+.tl .ttl{font:700 19px/1.3 Georgia,serif;color:var(--ink);margin:0 0 6px}
+.tl .txt{font-size:15px;line-height:1.55;color:var(--text);margin:0}
+.tl .meta{font-size:13px;color:var(--gray);margin:6px 0 0}
+.tl .meta b{color:var(--rust);font-weight:700}
+.tl .quote .who{font:400 13px 'Helvetica Neue',Arial,sans-serif;font-style:normal;color:var(--gray)}
+.tl .quote{font:italic 15px/1.55 Georgia,serif;color:var(--dark);margin:10px 0 0}
+
+/* Tooltip */
+#tip{position:fixed;top:0;left:0;z-index:200;pointer-events:none;max-width:250px;background:#fff;color:var(--ink);padding:9px 11px;border:1px solid var(--line);border-radius:4px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .12s;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+#tip.on{opacity:1}
+#tip strong{display:block;margin-bottom:2px;font-size:13px}
+
+/* Pie */
+.special-credits-black{background:#111;color:#fff;padding:48px 20px;text-align:center;margin-top:56px}
+.credits-logo-container img{height:36px;width:auto;display:block;margin:0 auto}
+.copyright-text{font-size:11px;color:#8a8a8a;margin-top:12px;letter-spacing:.04em}
+
+@media(max-width:600px){
+  .viz{width:100%;border-radius:0;padding:22px 16px 18px}
+  .kicker img{height:30px}.kicker .sec{font-size:13px}.kicker .sep{height:24px}
+  .story-text p{font-size:18px}
+  .tl li{grid-template-columns:78px minmax(0,1fr);column-gap:14px}
+  .tl .when .y{font-size:19px}
+  .tl .marks{max-width:72px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<figure class="cover-img">
+  <div class="cover-placeholder" role="img" aria-label="Espacio reservado para la imagen de portada">Espacio para imagen de portada</div>
+</figure>
+<header class="special-header">
+<div class="kicker"><img src="data:image/webp;base64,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" alt="ECData"><span class="sep" aria-hidden="true"></span><span class="sec">Nacional</span></div>
+<h1 class="headline">Minería ilegal en Pataz: 455 bocaminas ilegales operan dentro de las unidades de Poderosa</h1>
+<h2 class="subheadline">La compañía registra 44 asesinatos en sus instalaciones desde 2022</h2>
+<div class="header-divider" aria-hidden="true"></div>
+<div class="date-published">4 de diciembre de 2026</div>
+<div class="publication-author">Por Sebastián Ramírez y Fabrizio Monge</div>
+<div class="social-share-container">
+<a aria-label="Compartir en Facebook" class="social-btn" data-net="fb" href="#" target="_blank" rel="noopener noreferrer"><svg fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><path d="M18.77 7.46H14.5v-1.9c0-.9.6-1.1 1-1.1h3V.5h-4.33C10.24.5 9.5 3.44 9.5 5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4z"></path></svg></a>
+<a aria-label="Compartir en X" class="social-btn" data-net="x" href="#" target="_blank" rel="noopener noreferrer"><svg fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
+<a aria-label="Compartir en WhatsApp" class="social-btn" data-net="wa" href="#" target="_blank" rel="noopener noreferrer"><svg fill="currentColor" height="18" viewBox="0 0 24 24" width="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg></a>
+</div>
+</header>
+
+<article class="story-text">
+  <p>La minería ilegal se expande cada vez más en los alrededores de Pataz, en la región La Libertad. La <b>compañía minera Poderosa</b> enfrenta los efectos de esta creciente actividad ilícita. Según la compañía, se han identificado 455 bocaminas ilegales dentro de sus actuales unidades de producción en Marañón y Santa María. A ello se suman 65 plantas de procesamiento clandestinas.</p>
+  <p>Cabe señalar que, desde 2022, se han registrado 44 asesinatos atribuidos a mineros ilegales en las instalaciones de Poderosa. Entre las víctimas figuran 15 agentes de seguridad, dos supervisores y 27 mineros artesanales que trabajaban formalmente.</p>
+  <p>La compañía minera también precisó a este Diario que, desde 2017, ha detectado 259 conexiones no autorizadas en sus operaciones. Por ello, cada vez que identifica un túnel, procede a sellarlo. Hasta la fecha, ha instalado 1.666 tapones de concreto y acero para impedir el avance de estas actividades. Sin embargo, en algunos casos, los mineros ilegales han logrado ingresar y tomar el control de estas labores.</p>
+  <p>A su vez, se han identificado 278 inscritos en el <b>Registro Integral de Formalización Minera (Reinfo)</b> dentro de sus zonas de producción, cuyos titulares no cuentan con ningún tipo de contrato con la minera. Pese a que se ha solicitado su exclusión del registro, hasta la fecha no se ha recibido una respuesta del Ministerio de Energía y Minas (Minem).</p>
+</article>
+
+<article class="story-text">
+  <h3 class="story-sub">[Intertítulo pendiente]</h3>
+  <p>Para este año, el Estado asignó S/177,8 millones al programa presupuestal Reducción de la minería ilegal, el presupuesto inicial más alto desde 2022, según el Ministerio de Economía y Finanzas (MEF). Es 2,5 veces lo asignado al inicio de 2025.</p>
+  <p>Sin embargo, a noviembre, el programa había ejecutado el 74,2% de su presupuesto, por debajo de lo registrado a esa misma altura en 2023 (80,2%) y 2024 (83,3%). En La Libertad, región donde se ubica Pataz, el programa empezó el año con un presupuesto inicial de S/305.000. Luego se amplió a S/29,8 millones, de los cuales se ha ejecutado el 58,8% al 3 de diciembre.</p>
+  <p>Poderosa, por su parte, indicó a <b>El Comercio</b> que destina alrededor de US$40 millones al año a seguridad, unos S/136 millones. Es decir, una sola empresa gasta en proteger sus operaciones el equivalente al 74,8% de lo que el Estado destina este año a todo el programa contra la minería ilegal en el país.</p>
+</article>
+
+<section class="viz" id="sec-presupuesto" aria-labelledby="t1">
+<div class="losers-header"><h3 class="losers-title" id="t1">El presupuesto contra la minería ilegal creció, pero su ejecución a noviembre es menor que en 2023 y 2024</h3><p class="losers-subtitle">Programa presupuestal Reducción de la minería ilegal, en millones de soles, frente al gasto anual en seguridad de Poderosa</p></div>
+<div class="legend" id="leg-presupuesto"></div>
+<div class="chart-box" id="chart-presupuesto"></div>
+<p class="panel-label"><b>Avance de ejecución a noviembre</b> (entre paréntesis, al cierre del año)</p>
+<div class="chart-box" id="chart-avance"></div>
+</section>
+<div class="data-note">El alto total de cada barra es el PIM (presupuesto institucional modificado): PIA más la ampliación durante el año. Para 2022-2025, el avance a noviembre se calcula sobre el PIM de cierre. 2026 con datos al 3 de diciembre. El gasto de Poderosa es una cifra aproximada declarada por la empresa, convertida a un tipo de cambio de S/3,4 por dólar.</div>
+<div class="source-note">Fuente: MEF (Consulta Amigable) y Minera Poderosa. Elaboración: ECData. Datos del programa presupuestal 0128 desde el 2022</div>
+
+<article class="story-text">
+  <h3 class="story-sub">Panorama en Pataz</h3>
+  <p>De acuerdo con el informe “Violencia y vulneración de los derechos humanos en contextos de minería no legal en el Perú”, elaborado por el <b>Instituto de Criminología</b>, por encargo de la <b>Sociedad Nacional de Minería, Petróleo y Energía (SNMPE)</b>, en Pataz los campamentos de mineros no legales se multiplican en las laderas y se construyen sin condiciones básicas de habitabilidad.</p>
+  <p>La expansión de esta actividad en paralelo a las operaciones formales ha generado disputas por el control del territorio. Según el documento, los habitantes de la zona denuncian extorsiones sistemáticas, secuestros y ataques armados, principalmente relacionados con el control del oro. A ello se suman delitos predatorios, como el robo de mineral y la invasión de socavones.</p>
+  <p>El informe también señala que la violencia se ha intensificado con la presencia de diversas organizaciones criminales, que tienen capacidad para gestionar la estructura extractiva y establecer conexiones con las rutas de comercialización. Las víctimas son, en su mayoría, varones jóvenes y adultos que realizan labores mineras en condiciones de explotación y sin derechos laborales.</p>
+  <p>En diálogo con <b>El Comercio, Nicolás Zevallos, criminólogo y fundador del Instituto de Criminología</b>, indicó que la principal condición que ha permitido a los grupos vinculados a la minería ilegal ganar control territorial es <i>“la falta de capacidad del Estado en cuanto a temas de seguridad”</i>. <i>“Las actividades ilegales han ido apareciendo con el paso de los años, pero la presencia policial llegó después. Otro factor que indudablemente suma es el Reinfo, que es un documento que te da muchas licencias para poder operar al margen de cumplir con formalidades básicas para una actividad como la minería”</i>, dijo.</p>
+  <p><i>“Las autoridades no han sabido ver la magnitud del problema que se avecinaba. Por más que todas las alertas mostraban que era un problema serio, se ha dejado que crezca hasta el punto de desbordarse. Eso es un riesgo porque puede crecer también en otros sitios”</i>, agregó.</p>
+  <p>Zevallos precisó que la minería ilegal requiere de diversas actividades delictivas para funcionar, como invasiones, secuestros, asaltos, tráfico de combustible, mercurio y explosivos, venta irregular de maquinaria y actos de corrupción que facilitan su continuidad. <i>“Los asuntos vinculados a los derechos humanos también son claves, como la trata de personas, el trabajo forzoso y la explotación laboral. A ello se suman daños severos al agua, la tierra y el aire. Eso es todo lo que genera un ecosistema criminal. No es solamente un tema minero”</i>, expresó.</p>
+  <p>El criminólogo explicó que la violencia ha escalado al punto de que los grupos criminales no solo atacan a los mineros formales, sino que también se enfrentan entre sí. <i>“Un criminal encuentra a otros en el mismo espacio y se matan. Es decir, se van contra Poderosa, pero también contra los mismos mineros ilegales”</i>, sostuvo.</p>
+  <p>Respecto a las medidas del Estado, señaló que, pese a los estados de emergencia y los operativos policiales realizados, estos no han logrado combatir de manera efectiva esta actividad. <i>“Para poder afectar el negocio, hay que golpear la economía delictiva. Y ese trabajo, más que operativo o reactivo, es de inteligencia. Hay que investigar quiénes son los financistas y quiénes están generando el dinero en todo este proceso. Cuando el enfoque tiene un ámbito más financiero, el golpe es mucho más certero porque se entiende el corazón del negocio. En cambio, si solo te centras en el aspecto operativo, puedes desarticular una banda y van a aparecer diez porque sigue existiendo un negocio”</i>, explicó.</p>
+  <p>Por ello, propuso que la estrategia se centre en labores de inteligencia que permitan identificar a los principales responsables de la cadena de financiamiento. <i>“Esas son preguntas que debería tener la capacidad de responder el sistema de inteligencia de la Policía, la Dirección General de Inteligencia del Ministerio del Interior y la Fiscalía; esto a través de un trabajo articulado”</i>, señaló.</p>
+  <p><i>“Hay que entender que el modelo de negocio de esta actividad se sostiene en un atentado sistemático contra los derechos humanos. Cuando te dicen que genera empleo, no genera empleo, genera explotación. Tienes miles de chiquillos que van a la mina pensando que se van a hacer dinero y solamente terminan siendo víctimas de extorsión y trabajando en condiciones muy violentas. Y tienes también a una comunidad entera extorsionada y asustada. Es un tema de derechos humanos, y eso en el debate del Reinfo es el gran ausente”</i>, concluyó.</p>
+</article>
+
+<article class="story-text">
+<h3 class="story-sub">Poderosa: “La minería ilegal pone en riesgo a más de 7.800 personas”</h3>
+<p>La persistencia de grupos armados que toman bocaminas por la fuerza mantiene en alerta a Minera Poderosa en Pataz. <b>Luis Vásquez, gerente de Asuntos Corporativos de la compañía</b>, cuestiona la respuesta del Estado y advierte sobre los riesgos para sus operaciones, sus trabajadores y las comunidades.</p>
+<p class="qa-q"><b>¿Cómo ha evolucionado la minería ilegal alrededor de sus operaciones?</b></p>
+<p><i>Vale mencionar el gravísimo daño ambiental que están provocando en la zona, del que nadie se hace responsable y, peor aún, nadie controla ni interviene. La supervisión de las autoridades es nula.</i></p>
+<p><i>La evolución de los puntos donde se concentra la minería ilegal la hemos vivido con claridad al ir descubriendo las conexiones de labores ilegales hacia nuestras operaciones, que se producen a través de túneles con dirección a las áreas donde operamos, ya sea nosotros o los pequeños mineros que tienen convenio con Poderosa, con el fin de expulsar a los trabajadores, apropiarse de la zona y robarse el mineral que está allí.</i></p>
+<p class="qa-q"><b>¿Cuáles son los grupos dedicados a la minería ilegal que operan en la zona?</b></p>
+<p><i>Estos grupos armados, con fusiles de guerra y explosivos, se apropian de bocaminas por la fuerza y operan como “parqueros”, es decir, ladrones de mineral. Se concentran en Pueblo Nuevo, Los Alisos y La Porfiria. En algunas bocaminas aparecen pintas de bandas criminales, lo que, según las autoridades, hace presumir la presencia de esas organizaciones.</i></p>
+<p class="qa-q"><b>¿Cuántos ataques armados, atentados, amenazas y sabotajes ha sufrido Minera Poderosa en los últimos años?</b></p>
+<p><i>Además de las 44 personas asesinadas, hubo actos terroristas en contra de nuestras instalaciones, 17 torres de alta tensión dinamitadas, además de una hidroeléctrica, una subestación y dos líneas de transmisión. Los heridos son centenares, 65 de ellos graves o muy graves, la gran mayoría agentes de seguridad.</i></p>
+<p><i>La minería ilegal y la criminalidad ponen en riesgo a más de 7.800 personas que están involucradas en nuestras operaciones. Nosotros nos hemos comprometido a garantizar la seguridad de todos.</i></p>
+</article>
+
+<section class="viz viz--ancho" id="sec-cronologia" aria-labelledby="t2">
+<div class="losers-header"><h3 class="losers-title" id="t2">El sismógrafo de la violencia contra Poderosa</h3><p class="losers-subtitle">Cada punto es una persona fallecida o herida; cada torre, una torre de alta tensión derribada. Pasa el cursor o toca un episodio para ver el detalle</p></div>
+<div class="legend" id="leg-cronologia"></div>
+<div class="chart-box" id="chart-sismo"></div>
+  <ol class="tl" id="tl-list"></ol>
+</section>
+<div class="data-note">La cronología recoge los principales episodios denunciados por la empresa: 28 fallecidos y 6 torres derribadas. De ellos, los 3 fallecidos de diciembre de 2025 eran mineros ilegales que se enfrentaron entre bandas. Según Poderosa, desde 2022 son 44 las personas asesinadas en sus operaciones y 17 las torres de alta tensión dinamitadas. Las fechas son mensuales, salvo el ataque del 6 de octubre de 2026.</div>
+<div class="source-note">Fuente: Minera Poderosa. Elaboración: ECData. Episodios registrados entre diciembre del 2023 y octubre del 2026</div>
+
+<article class="story-text">
+<p class="qa-q"><b>¿Cómo ha afectado esta problemática las operaciones de la compañía, la seguridad de sus trabajadores y las comunidades de Pataz?</b></p>
+<p><i>El impacto en la compañía es enorme. Primero que nada, las lamentables pérdidas humanas y la afectación a las personas. Esto nos ha llevado a destinar alrededor de 40 millones de dólares al año en seguridad. Hemos pasado de 180 a más de 1.300 agentes de seguridad corporativa en los últimos cinco años. Son recursos que, en otro escenario, se podrían destinar a producción, a exploración o a proyectos con las comunidades.</i></p>
+<p><i>Aparte está el lucro cesante por el robo de mineral, pues se estima que salen de Pataz unos 7.000 volquetes al año llenos de mineral robado de nuestras operaciones.</i></p>
+<p><i>Las comunidades también son afectadas. El miedo y las amenazas o extorsiones figuran entre los principales efectos de la inseguridad en la vida diaria de los patacinos. Y mientras eso ocurre, el Estado presupuestó apenas S/ 177,8 millones para combatir la minería ilegal en 2026, el 1,8% de lo que el país recibió por canon y regalías en 2025.</i></p>
+<p class="qa-q"><b>¿Qué medidas urgentes consideran necesarias para frenar la minería ilegal y el avance del crimen organizado en Pataz?</b></p>
+<p><i>Lo hecho por el <b>Comando Unificado Pataz (CUPAZ)</b> es importante y hay que reconocerlo. Pero es insuficiente: la violencia sigue y las capturas no se sostienen. De los delincuentes detenidos, muy pocos van a prisión o siguen un proceso penal.</i></p>
+<p><i>Uno de los problemas es que el CUPAZ no está acompañado por las instituciones que deberían estar. Gracias al <b>Decreto de Urgencia N.° 006-2025</b>, en el 2025 llegaron a participar más de 350 personas de las FF. AA., la PNP, la Fiscalía, el MINEM, Sucamec, Migraciones, Sunat y Sutran, y hubo avances en las interdicciones, el control de armamento y explosivos y el seguimiento al transporte de minerales en la zona. Esa norma estuvo vigente hasta diciembre de 2025 y, posteriormente, por falta de presupuesto en las distintas instituciones, de los 110 funcionarios civiles destacados a Pataz para el control y supervisión, hoy solo quedan cerca de 20.</i></p>
+<p><i>Actualmente no hay presencia de Fiscalía, MINEM, Sucamec ni Migraciones. Lo urgente es mantener el estado de emergencia y dar presupuesto a todas esas entidades para que vuelvan a Pataz. También hay que excluir de forma acelerada a los REINFO con causal. Dicho esto, es momento de que se cierre el REINFO sin prórrogas, controlar los explosivos, exigir trazabilidad del mineral, fiscalizar las plantas de procesamiento, pues muchas compran material robado con o sin REINFO, fortalecer la inteligencia financiera y fiscal, y dotar de una división policial a Pataz y otras zonas del país que están sufriendo del mismo flagelo.</i></p>
+</article>
+
+<footer class="special-credits-black"><div class="credits-logo-container"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN0AAAAkCAYAAAANWT/LAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAylpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDEwLjAtYzAwMCA3OS5kMDRjYzE2OTgsIDIwMjUvMDcvMDItMTI6MTg6MTMgICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCAyNy4yIChNYWNpbnRvc2gpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjU3RTEyMDREREVBOTExRjA4RTM2REUyRTk3OUMyMzg4IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjU3RTEyMDRFREVBOTExRjA4RTM2REUyRTk3OUMyMzg4Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6NTdFMTIwNEJERUE5MTFGMDhFMzZERTJFOTc5QzIzODgiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6NTdFMTIwNENERUE5MTFGMDhFMzZERTJFOTc5QzIzODgiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4M30CfAAAIRElEQVR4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" alt="Logo El Comercio"><div class="copyright-text">© El Comercio 2026</div></div></footer>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script src="d3.min.js"></script>
+<script>
+const DATA = {
+ "presupuesto": [
+  {
+   "anio": 2022,
+   "pia": 61.2,
+   "pim": 67.9,
+   "ampliacion": 6.7,
+   "avance_nov": 73.9,
+   "avance_cierre": 97.9
+  },
+  {
+   "anio": 2023,
+   "pia": 80.4,
+   "pim": 83.8,
+   "ampliacion": 3.4,
+   "avance_nov": 80.2,
+   "avance_cierre": 93.6
+  },
+  {
+   "anio": 2024,
+   "pia": 79.1,
+   "pim": 90.9,
+   "ampliacion": 11.8,
+   "avance_nov": 83.3,
+   "avance_cierre": 98.2
+  },
+  {
+   "anio": 2025,
+   "pia": 70.6,
+   "pim": 128.5,
+   "ampliacion": 57.9,
+   "avance_nov": 75.2,
+   "avance_cierre": 89.8
+  },
+  {
+   "anio": 2026,
+   "pia": 177.8,
+   "pim": 181.8,
+   "ampliacion": 4.0,
+   "avance_nov": 74.2,
+   "avance_cierre": null
+  }
+ ],
+ "poderosa": {
+  "usd_mill": 40,
+  "soles_mill": 136.0
+ },
+ "tipo_cambio": 3.4,
+ "eventos": [
+  {
+   "fecha": "2023-12",
+   "titulo": "Ataque armado con explosivos en una galería",
+   "tipo": "ataque",
+   "fallecidos": 9,
+   "heridos": 0,
+   "afectados": 0,
+   "torres": 0,
+   "texto": "Un grupo criminal intentó tomar parte de las operaciones de la mina y asesinó a 9 agentes de seguridad tras detonar cargas de anfo en una galería subterránea.",
+   "cita": null
+  },
+  {
+   "fecha": "2024-01",
+   "titulo": "Cuatro cargas de dinamita en el sector Cedro",
+   "tipo": "torre",
+   "fallecidos": 0,
+   "heridos": 0,
+   "afectados": 0,
+   "torres": 1,
+   "texto": "Mineros ilegales destruyeron una torre de alta tensión cerca de la bocamina Atahualpa y afectaron el suministro eléctrico de Cedro y Santa María.",
+   "cita": "“Al constante asedio que viene padeciendo Poderosa por parte de estos grupos criminales hay que sumar el espiral de enfrentamientos violentos que se vienen produciendo entre los propios mineros ilegales por el control territorial de la zona. El deterioro de las condiciones de seguridad y la actuación impune de los mineros ilegales en la zona exige una respuesta contundente y coherente del Estado”."
+  },
+  {
+   "fecha": "2024-04",
+   "titulo": "Dos torres derribadas y toma de galerías",
+   "tipo": "torre",
+   "fallecidos": 0,
+   "heridos": 0,
+   "afectados": 0,
+   "torres": 2,
+   "texto": "Grupos criminales derribaron dos torres para cortar la electricidad de dos bocaminas e irrumpieron armados en ambas galerías para ocuparlas.",
+   "cita": "“Si bien la presencia de los efectivos del orden en Pataz ha sido significativa, la misma no ha estado aparejada de un importante programa de interdicciones a las operaciones de los mineros ilegales”."
+  },
+  {
+   "fecha": "2024-05",
+   "titulo": "Voladura de la torre 55 de la línea LT 6050",
+   "tipo": "torre",
+   "fallecidos": 0,
+   "heridos": 0,
+   "afectados": 0,
+   "torres": 1,
+   "texto": "En Santa Rosa de Zancobamba (Chugay, Sánchez Carrión), el sabotaje dejó sin energía a las dos principales unidades de la compañía: Marañón y Santa María.",
+   "cita": null
+  },
+  {
+   "fecha": "2025-01",
+   "titulo": "Destruyen la recién inaugurada torre N.° 24",
+   "tipo": "torre",
+   "fallecidos": 0,
+   "heridos": 0,
+   "afectados": 0,
+   "torres": 1,
+   "texto": "Tres cargas de dinamita derribaron la torre que abastecía de energía a la planta Santa María e interrumpieron temporalmente el suministro.",
+   "cita": null
+  },
+  {
+   "fecha": "2025-03",
+   "titulo": "Torre dinamitada y emboscada en Santa María",
+   "tipo": "torre",
+   "fallecidos": 1,
+   "heridos": 0,
+   "afectados": 50,
+   "torres": 1,
+   "texto": "Mientras la unidad quedaba sin energía, mineros ilegales hicieron incursiones armadas para tomar galerías. Murió un trabajador de los mineros artesanales con contrato y 50 trabajadores fueron atendidos con síntomas de gaseamiento por la quema de llantas.",
+   "cita": null
+  },
+  {
+   "fecha": "2025-05",
+   "titulo": "Secuestro y asesinato de 13 trabajadores",
+   "tipo": "secuestro",
+   "fallecidos": 13,
+   "heridos": 0,
+   "afectados": 0,
+   "torres": 0,
+   "texto": "Bandas coludidas con mineros ilegales secuestraron a 13 trabajadores de la contratista R&R para tomar una labor. Días después fueron hallados ejecutados en un socavón. Se desplegaron militares y se dictó toque de queda en Pataz.",
+   "cita": "“Cabe precisar que desde el 2020, la minería ilegal ha tomado varias de nuestras concesiones, obligándonos a abandonar distintas labores y poniendo en riesgo la integridad física de nuestros colaboradores y la de los mineros artesanales en proceso de formalización con los que trabajamos”."
+  },
+  {
+   "fecha": "2025-12",
+   "titulo": "Tiroteo entre bandas en la bocamina Papagayo",
+   "tipo": "bandas",
+   "fallecidos": 3,
+   "heridos": 0,
+   "afectados": 0,
+   "torres": 0,
+   "texto": "En el anexo de Vijus, el personal de seguridad detectó un enfrentamiento entre bandas de mineros ilegales. Junto con la Policía se hallaron tres fallecidos por impactos de bala, que habían ingresado ilícitamente a extraer mineral.",
+   "cita": null
+  },
+  {
+   "fecha": "2026-06",
+   "titulo": "Lanzamiento de explosivos contra oficinas",
+   "tipo": "explosivo",
+   "fallecidos": 0,
+   "heridos": 2,
+   "afectados": 0,
+   "torres": 0,
+   "texto": "El ataque a instalaciones administrativas de la unidad Santa María dañó infraestructura y causó lesiones auditivas a dos trabajadores contratistas.",
+   "cita": "“instamos a las autoridades competentes adopten acciones firmes y efectivas para detener la escalada de violencia relacionada a la minería ilegal que viene afectando a Pataz y a distintas regiones del país”."
+  },
+  {
+   "fecha": "2026-10",
+   "titulo": "Ataque armado en el sector Santa María",
+   "tipo": "ataque",
+   "fallecidos": 2,
+   "heridos": 2,
+   "afectados": 0,
+   "torres": 0,
+   "texto": "El 6 de octubre, un ataque dentro de una concesión de Poderosa dejó dos agentes de seguridad privada fallecidos y dos heridos. La empresa pidió reforzar los recursos del Comando Unificado Pataz (CUPAZ).",
+   "cita": null
+  }
+ ],
+ "totales": {
+  "fallecidos_cronologia": 28,
+  "torres_cronologia": 6
+ }
+};
+
+(function(){
+const C={rust:'#d65442',r5:'#e9aaa1',dark:'#4a4741',sand:'#c9c4b8',g2:'#7a756b',g3:'#a39d90',g4:'#c9c4b8',fg:'#1f1d1a',panel:'#f7f6f3',base:'#c9c4b8'};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
+const $=s=>document.querySelector(s);
+/* formato es: punto para millares, coma para decimales */
+const num=(n,d=0)=>{const[a,b]=Math.abs(n).toFixed(d).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(b?','+b:'')};
+const f1=n=>num(n,1);
+
+/* ---------- tooltip ---------- */
+const tip=$('#tip');
+function showTip(h,e){tip.innerHTML=h;tip.classList.add('on');moveTip(e)}
+function moveTip(e){const p0=e.touches?e.touches[0]:e,p=14;let x=p0.clientX+p,y=p0.clientY+p;const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8)x=p0.clientX-r.width-p;if(y+r.height>innerHeight-8)y=p0.clientY-r.height-p;
+  tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
+function hideTip(){tip.classList.remove('on')}
+document.addEventListener('touchstart',e=>{if(!e.target.closest('.hit'))hideTip()},{passive:true});
+function legend(id,items){$(id).innerHTML=items.map(i=>`<span>${i[0]}${i[1]}</span>`).join('')}
+
+/* ---------- Presupuesto ---------- */
+const P=DATA.presupuesto, pod=DATA.poderosa;
+const cats=P.map(d=>d.anio===2026?'2026*':String(d.anio)).concat(['Poderosa']);
+legend('#leg-presupuesto',[
+ [`<i style="background:${C.sand}"></i>`,'PIA (presupuesto inicial)'],
+ [`<i style="background:${C.dark}"></i>`,'Ampliación durante el año (PIM − PIA)'],
+ [`<i style="background:${C.rust}"></i>`,'Poderosa: gasto anual en seguridad']]);
+
+function drawPresupuesto(){
+ const el=$('#chart-presupuesto');el.innerHTML='';
+ const W=el.clientWidth,mob=W<520,H=mob?280:330,m={t:28,r:8,b:mob?42:38,l:50};
+ const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img')
+  .attr('aria-label','Presupuesto del programa Reducción de la minería ilegal de 2022 a 2026 y gasto anual en seguridad de Poderosa, en millones de soles');
+ const x=d3.scaleBand().domain(cats).range([m.l,W-m.r]).padding(mob?.3:.42);
+ const y=d3.scaleLinear().domain([0,200]).range([H-m.b,m.t]);
+ svg.append('g').attr('class','grid').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W-m.l-m.r)).tickFormat(''));
+ svg.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>'S/'+v)).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('line').remove());
+ const xa=svg.append('g').attr('class','ax').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickSize(0).tickPadding(9));
+ xa.select('.domain').remove();xa.selectAll('text').filter(d=>d==='Poderosa').text('').each(function(){const t=d3.select(this);
+   t.append('tspan').attr('x',0).attr('dy','0.71em').text('Poderosa');t.append('tspan').attr('x',0).attr('dy','1.25em').text(mob?'(seg./año)':'(seguridad/año)');});
+ svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke',C.base);
+ const bw=Math.min(x.bandwidth(),40),off=(x.bandwidth()-bw)/2,r=4;
+ const top=(xx,yy,w,h)=>`M${xx},${yy+h}V${yy+r}Q${xx},${yy} ${xx+r},${yy}H${xx+w-r}Q${xx+w},${yy} ${xx+w},${yy+r}V${yy+h}Z`;
+ const hov=on=>el.classList.toggle('hov',on);
+ P.forEach((d,i)=>{
+  const c=cats[i],g=svg.append('g').attr('class','ev'),bx=x(c)+off,yPia=y(d.pia),yPim=y(d.pim);
+  g.append('rect').attr('class','pb').attr('x',bx).attr('y',yPia).attr('width',bw).attr('height',y(0)-yPia).attr('fill',C.sand);
+  if(d.ampliacion>0){const h=Math.max(yPia-yPim-2,1);g.append('path').attr('class','pb').attr('d',top(bx,yPim,bw,h)).attr('fill',C.dark);}
+  g.append('text').attr('class','vl').attr('x',bx+bw/2).attr('y',yPim-8).attr('text-anchor','middle').text('S/'+f1(d.pim));
+  g.append('rect').attr('class','hit').attr('x',x(c)).attr('y',m.t-22).attr('width',x.bandwidth()).attr('height',H-m.b-m.t+22)
+   .on('mouseenter touchstart',ev=>{g.classed('on',true);hov(true);showTip(`<strong>${c}</strong>PIA: S/${f1(d.pia)} mill.<br>Ampliación: S/${f1(d.ampliacion)} mill.<br>PIM: S/${f1(d.pim)} mill.`,ev)})
+   .on('mousemove',moveTip).on('mouseleave',()=>{g.classed('on',false);hov(false);hideTip()});
+ });
+ const g=svg.append('g').attr('class','ev'),bx=x('Poderosa')+off,yp=y(pod.soles_mill);
+ svg.insert('line','.ev').attr('x1',x('2026*')+off).attr('x2',bx).attr('y1',yp).attr('y2',yp).attr('stroke',C.rust).attr('stroke-width',1).attr('stroke-dasharray','3 3');
+ g.append('path').attr('class','pb').attr('d',top(bx,y(pod.soles_mill),bw,y(0)-y(pod.soles_mill))).attr('fill',C.rust);
+ g.append('text').attr('class','vl').attr('x',bx+bw/2).attr('y',y(pod.soles_mill)-8).attr('text-anchor','middle').text('S/'+f1(pod.soles_mill));
+ g.append('rect').attr('class','hit').attr('x',x('Poderosa')).attr('y',m.t-22).attr('width',x.bandwidth()).attr('height',H-m.b-m.t+22)
+  .on('mouseenter touchstart',ev=>{g.classed('on',true);hov(true);showTip(`<strong>Poderosa</strong>Gasto anual en seguridad: S/${f1(pod.soles_mill)} mill.<br>(US$${pod.usd_mill} mill. × ${num(DATA.tipo_cambio,1)})`,ev)})
+  .on('mousemove',moveTip).on('mouseleave',()=>{g.classed('on',false);hov(false);hideTip()});
+ drawAvance(x,m.l,W,mob);
+}
+
+function drawAvance(x,ml,W,mob){
+ const el=$('#chart-avance');el.innerHTML='';
+ const H=mob?165:150,m={t:mob?28:44,b:mob?28:10};
+ const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Avance de ejecución a noviembre de cada año, con el avance al cierre entre paréntesis');
+ const y=d3.scaleLinear().domain([60,90]).range([H-m.b,m.t]),tv=[60,70,80,90];
+ svg.append('g').attr('class','grid').attr('transform',`translate(${ml},0)`).call(d3.axisLeft(y).tickValues(tv).tickSize(-(W-ml-8)).tickFormat(''));
+ svg.append('g').attr('class','ax').attr('transform',`translate(${ml},0)`).call(d3.axisLeft(y).tickValues(tv).tickFormat(v=>v+'%')).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('line').remove());
+ const pts=P.map((d,i)=>({c:cats[i],d,px:x(cats[i])+x.bandwidth()/2,py:y(d.avance_nov)}));
+ svg.append('path').attr('d',d3.line().x(p=>p.px).y(p=>p.py)(pts)).attr('fill','none').attr('stroke',C.dark).attr('stroke-width',2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+ pts.forEach(p=>{
+  svg.append('circle').attr('cx',p.px).attr('cy',p.py).attr('r',4.5).attr('fill',C.dark).attr('stroke',C.panel).attr('stroke-width',2);
+  svg.append('text').attr('class','vl').attr('x',p.px).attr('y',mob?p.py-11:p.py-28).attr('text-anchor','middle').text(f1(p.d.avance_nov)+'%');
+  svg.append('text').attr('class','vl2').attr('x',p.px).attr('y',mob?p.py+21:p.py-13).attr('text-anchor','middle')
+   .text(p.d.avance_cierre!=null?(mob?`(${f1(p.d.avance_cierre)}%)`:`(cierre: ${f1(p.d.avance_cierre)}%)`):'(en curso)');
+  svg.append('rect').attr('class','hit').attr('x',x(p.c)).attr('y',0).attr('width',x.bandwidth()).attr('height',H)
+   .on('mouseenter touchstart',ev=>showTip(`<strong>${p.c}</strong>Avance a noviembre: ${f1(p.d.avance_nov)}%<br>${p.d.avance_cierre!=null?'Al cierre del año: '+f1(p.d.avance_cierre)+'%':'Año en curso'}`,ev))
+   .on('mousemove',moveTip).on('mouseleave',hideTip);
+ });
+}
+
+/* ---------- Sismógrafo ---------- */
+const E=DATA.eventos.map((e,i)=>{const[yy,mm]=e.fecha.split('-').map(Number);return{...e,i,date:new Date(yy,mm-1,15),y:yy,m:mm-1}});
+const cuando=e=>e.fecha==='2026-10'?'6 de octubre de 2026':`${MES[e.m]} de ${e.y}`;
+const pyl=(c,s)=>`<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1L1.5 13M6 1L10.5 13M3 8.5H9M2.2 11H9.8" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+legend('#leg-cronologia',[
+ [`<i class="dt" style="background:${C.rust}"></i>`,'Fallecido'],
+ [`<i class="ho"></i>`,'Herido'],
+ [`<i class="dt" style="background:${C.g3}"></i>`,'Fallecido en enfrentamiento entre bandas ilegales'],
+ [pyl(C.dark),'Torre de alta tensión derribada']]);
+
+const bits=e=>{const b=[];if(e.fallecidos)b.push([e.fallecidos+(e.fallecidos===1?' fallecido':' fallecidos'),'r']);if(e.heridos)b.push([e.heridos+' heridos','r']);
+ if(e.afectados)b.push([e.afectados+' atendidos por gaseamiento','']);if(e.torres)b.push([e.torres+(e.torres===1?' torre derribada':' torres derribadas'),'']);return b};
+const list=$('#tl-list');
+list.innerHTML=E.map(e=>{
+ const mk=[];for(let j=0;j<e.fallecidos;j++)mk.push(`<i${e.tipo==='bandas'?' class="g"':''}></i>`);for(let j=0;j<e.heridos;j++)mk.push('<i class="h"></i>');for(let j=0;j<e.torres;j++)mk.push(pyl(C.dark));
+ const mes=e.fecha==='2026-10'?'6 de octubre':MES[e.m];
+ const meta=bits(e).map(b=>b[1]?`<b>${b[0]}</b>`:b[0]).join(' · ');
+ return `<li id="ev-${e.i}" class="t-${e.tipo}"><div class="when"><span class="m">${mes}</span><span class="y">${e.y}</span><div class="marks" aria-hidden="true">${mk.join('')}</div></div><div><p class="ttl">${e.titulo}</p><p class="txt">${e.texto}</p><p class="meta">${meta}</p>${e.cita?`<p class="quote"><span class="who">La empresa señaló:</span> ${e.cita}</p>`:''}</div></li>`}).join('');
+
+function focus(i,on){const el=$('#chart-sismo');el.classList.toggle('hov',on);d3.selectAll('#chart-sismo .ev').classed('on',d=>on&&d===i);
+ list.classList.toggle('hov',on);list.querySelectorAll('li').forEach(li=>li.classList.toggle('on',on&&li.id==='ev-'+i))}
+function pylon(g,cx,cy,s){g.append('path').attr('class','pb').attr('d',`M${cx},${cy-s} L${cx-s*.45},${cy+s} M${cx},${cy-s} L${cx+s*.45},${cy+s} M${cx-s*.3},${cy+s*.15} H${cx+s*.3} M${cx-s*.4},${cy+s*.6} H${cx+s*.4}`)
+ .attr('stroke',C.dark).attr('stroke-width',1.6).attr('fill','none').attr('stroke-linecap','round')}
+
+function drawSismo(){
+ const el=$('#chart-sismo');el.innerHTML='';
+ const W=el.clientWidth,mob=W<520,r=mob?3.6:4.6,step=r*2+2,ts=mob?6:7.5;
+ const up=d3.max(E,e=>e.fallecidos+e.heridos)*step+34,down=d3.max(E,e=>e.torres)*(ts*2+4)+34,H=up+down,base=up,m={l:12,r:12};
+ const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img')
+  .attr('aria-label','Línea de tiempo de ataques contra Poderosa entre diciembre de 2023 y octubre de 2026, con fallecidos, heridos y torres derribadas por episodio');
+ const x=d3.scaleTime().domain([new Date(2023,10,1),new Date(2026,11,1)]).range([m.l+8,W-m.r-8]);
+ svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',base).attr('y2',base).attr('stroke',C.fg).attr('stroke-width',1.5);
+ d3.timeMonth.range(new Date(2023,10,1),new Date(2026,11,2)).forEach(d=>{const yr=d.getMonth()===0;
+  svg.append('line').attr('x1',x(d)).attr('x2',x(d)).attr('y1',base-(yr?6:2)).attr('y2',base+(yr?6:2)).attr('stroke',yr?C.fg:C.g4).attr('stroke-width',yr?1.5:1);
+  if(yr)svg.append('text').attr('class','vl').attr('x',x(d)).attr('y',H-6).attr('text-anchor','middle').text(d.getFullYear())});
+ E.forEach(e=>{
+  const cx=x(e.date),g=svg.append('g').attr('class','ev').datum(e.i),col=e.tipo==='bandas'?C.g3:C.rust;let k=0;
+  for(let j=0;j<e.fallecidos;j++,k++)g.append('circle').attr('class','pb').attr('cx',cx).attr('cy',base-6-r-k*step).attr('r',r).attr('fill',col);
+  for(let j=0;j<e.heridos;j++,k++)g.append('circle').attr('class','pb').attr('cx',cx).attr('cy',base-6-r-k*step).attr('r',r-.8).attr('fill',C.panel).attr('stroke',C.rust).attr('stroke-width',1.6);
+  if(k)g.append('text').attr('class','vl pb').attr('x',cx).attr('y',base-6-r-(k-1)*step-r-6).attr('text-anchor','middle').text(k);
+  for(let j=0;j<e.torres;j++)pylon(g,cx,base+8+ts+j*(ts*2+4),ts);
+  if(e.afectados)g.append('text').attr('class','vl2 pb').attr('x',cx+(mob?0:7)).attr('y',base+8+(e.torres+1)*(ts*2+4)+4).attr('text-anchor',mob?'middle':'start').text('+'+e.afectados+(mob?'':' gaseados'));
+  const hw=Math.max(step+6,14);
+  g.append('rect').attr('class','hit').attr('x',cx-hw/2).attr('y',0).attr('width',hw).attr('height',H-18)
+   .on('mouseenter touchstart',ev=>{focus(e.i,true);showTip(`<strong>${cuando(e)}</strong>${e.titulo}<br>${bits(e).map(b=>b[0]).join(' · ')}`,ev)})
+   .on('mousemove',moveTip).on('mouseleave',()=>{focus(e.i,false);hideTip()})
+   .on('click',()=>{const li=$('#ev-'+e.i);li.scrollIntoView({behavior:'smooth',block:'center'});focus(e.i,true);setTimeout(()=>focus(e.i,false),1800)});
+ });
+ if(!mob){
+  const note=(e,lines)=>{const cx=x(e.date),k=e.fallecidos+e.heridos,yt=base-6-r-(k-1)*step;
+   svg.append('line').attr('x1',cx+r+3).attr('x2',cx+22).attr('y1',yt).attr('y2',yt).attr('stroke',C.g3);
+   const t=svg.append('text').attr('class','an').attr('x',cx+26).attr('y',yt+4);
+   lines.forEach((l,j)=>t.append('tspan').attr('x',cx+26).attr('dy',j?15:0).attr('class',j?null:'b').text(l));};
+  note(E.find(e=>e.fallecidos===9),['9 agentes de seguridad','asesinados en una galería']);
+  note(E.find(e=>e.fallecidos===13),['13 trabajadores','secuestrados y asesinados']);
+ }
+}
+
+/* ---------- Compartir ---------- */
+document.querySelectorAll('.social-btn').forEach(a=>{const u=encodeURIComponent(location.href),t=encodeURIComponent(document.querySelector('.headline').textContent);
+ a.href=a.dataset.net==='fb'?`https://www.facebook.com/sharer/sharer.php?u=${u}`:a.dataset.net==='x'?`https://twitter.com/intent/tweet?text=${t}&url=${u}`:`https://wa.me/?text=${t}%20${u}`});
+
+function drawAll(){drawPresupuesto();drawSismo()}
+drawAll();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150)});
+})();
+
+</script>
+</body>
+</html>
