@@ -83,6 +83,12 @@ img{max-width:100%}
 .story-text p.qa-q{font:700 17px/1.45 "Helvetica Neue",Arial,sans-serif;color:var(--ink);margin:30px 0 10px}
 .story-sub{font:700 25px/1.25 Georgia,serif;color:var(--ink);margin:40px 0 14px;text-wrap:balance}
 
+/* Recuadro "Además..." */
+.ademas{margin:30px 0 26px;padding:20px 24px 6px;border:1px solid #d9c27a;border-radius:2px;background:#fff}
+.ademas .ademas-t{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 18px/1.2 "Helvetica Neue",Arial,sans-serif;color:#b58a00}
+.ademas .ademas-t::before{content:"";width:13px;height:13px;border-radius:50%;background:#f3c300;flex:none}
+.story-text .ademas p:not(.ademas-t){font:400 16px/1.6 "Helvetica Neue",Arial,sans-serif;color:var(--text);margin:0 0 14px 23px}
+
 /* Visualizaciones: sin cajas, separadas por un filete fino */
 .viz{max-width:792px;width:calc(100% - 32px);margin:44px auto 0;padding:26px 24px 22px;background:#f7f6f3;border-radius:3px}
 .viz--ancho{max-width:892px}
@@ -175,6 +181,10 @@ img{max-width:100%}
   <p>Cabe señalar que, desde 2022, se han registrado 44 asesinatos atribuidos a mineros ilegales en las instalaciones de Poderosa. Entre las víctimas figuran 15 agentes de seguridad, dos supervisores y 27 mineros artesanales que trabajaban formalmente.</p>
   <p>La compañía minera también precisó a este Diario que, desde 2017, ha detectado 259 conexiones no autorizadas en sus operaciones. Por ello, cada vez que identifica un túnel, procede a sellarlo. Hasta la fecha, ha instalado 1.666 tapones de concreto y acero para impedir el avance de estas actividades. Sin embargo, en algunos casos, los mineros ilegales han logrado ingresar y tomar el control de estas labores.</p>
   <p>A su vez, se han identificado 278 inscritos en el <b>Registro Integral de Formalización Minera (Reinfo)</b> dentro de sus zonas de producción, cuyos titulares no tienen ningún contrato con Poderosa. Según indicaron, pese a haber solicitado su exclusión del registro, hasta la fecha no han recibido respuesta del Ministerio de Energía y Minas (Minem).</p>
+<aside class="ademas" aria-label="Además">
+<p class="ademas-t">Además...</p>
+<p>El Minem informó a El Comercio que la evaluación de los operadores inscritos en el Reinfo responde a un <i>“cumplimiento estricto de una sentencia firme del Cuarto Juzgado Constitucional de Lima. Desacatar un fallo del Poder Judicial constituye un delito. El Estado, a través del Minem, respalda al pequeño minero que cumple las normas, pero no puede avalar actividades ilícitas en zonas restringidas donde actualmente operan bandas criminales armadas”</i>.</p>
+</aside>
 </article>
 
 <section class="viz" id="sec-mapa-boc" aria-labelledby="tm1">
