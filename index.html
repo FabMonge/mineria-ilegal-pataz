@@ -25,6 +25,9 @@ img{max-width:100%}
 .cover-img{margin:0;background:#eeece8}
 .cover-placeholder{width:100%;aspect-ratio:16/9;max-height:720px;display:flex;align-items:center;justify-content:center;color:var(--gray2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 
+/* Espacios para imágenes pendientes */
+.img-ph{max-width:760px;width:calc(100% - 32px);margin:36px auto;background:#eeece8;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--gray2);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
 /* Encabezado */
 .special-header{max-width:760px;margin:44px auto 34px;padding-inline:16px;text-align:center}
 .kicker{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 22px}
@@ -71,6 +74,7 @@ img{max-width:100%}
 .an{fill:var(--dark);font:400 12px "Helvetica Neue",Arial,sans-serif}
 .an .b{font-weight:700;fill:var(--ink)}
 .hit{fill:transparent;cursor:pointer}
+.ax-yr{fill:var(--gray);font:400 12px "Helvetica Neue",Arial,sans-serif}
 .ev .pb{transition:opacity .15s}
 .chart-box.hov .ev:not(.on) .pb{opacity:.22}
 .data-note{font-size:12px;color:var(--gray);max-width:760px;margin:14px auto 0;padding-inline:16px;line-height:1.5;text-align:center}
@@ -124,8 +128,8 @@ img{max-width:100%}
 </figure>
 <header class="special-header">
 <div class="kicker"><img src="data:image/webp;base64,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" alt="ECData"><span class="sep" aria-hidden="true"></span><span class="sec">Nacional</span></div>
-<h1 class="headline">Minería ilegal en Pataz: 455 bocaminas ilegales operan dentro de las unidades de Poderosa</h1>
-<h2 class="subheadline">La compañía registra 44 asesinatos en sus instalaciones desde 2022</h2>
+<h1 class="headline">Minería ilegal en Pataz: detectan 455 bocaminas ilegales en las unidades de producción de minera Poderosa</h1>
+<h2 class="subheadline">La compañía registra 44 asesinatos vinculados a la minería ilegal desde 2022, entre ellos 15 agentes de seguridad, dos supervisores y 27 mineros artesanales. Además, advierte sobre el avance de grupos criminales que amenazan sus operaciones y a las comunidades de Pataz.</h2>
 <div class="header-divider" aria-hidden="true"></div>
 <div class="date-published">4 de diciembre de 2026</div>
 <div class="publication-author">Por Sebastián Ramírez y Fabrizio Monge</div>
@@ -140,11 +144,13 @@ img{max-width:100%}
   <p>La minería ilegal se expande cada vez más en los alrededores de Pataz, en la región La Libertad. La <b>compañía minera Poderosa</b> enfrenta los efectos de esta creciente actividad ilícita. Según la compañía, se han identificado 455 bocaminas ilegales dentro de sus actuales unidades de producción en Marañón y Santa María. A ello se suman 65 plantas de procesamiento clandestinas.</p>
   <p>Cabe señalar que, desde 2022, se han registrado 44 asesinatos atribuidos a mineros ilegales en las instalaciones de Poderosa. Entre las víctimas figuran 15 agentes de seguridad, dos supervisores y 27 mineros artesanales que trabajaban formalmente.</p>
   <p>La compañía minera también precisó a este Diario que, desde 2017, ha detectado 259 conexiones no autorizadas en sus operaciones. Por ello, cada vez que identifica un túnel, procede a sellarlo. Hasta la fecha, ha instalado 1.666 tapones de concreto y acero para impedir el avance de estas actividades. Sin embargo, en algunos casos, los mineros ilegales han logrado ingresar y tomar el control de estas labores.</p>
-  <p>A su vez, se han identificado 278 inscritos en el <b>Registro Integral de Formalización Minera (Reinfo)</b> dentro de sus zonas de producción, cuyos titulares no cuentan con ningún tipo de contrato con la minera. Pese a que se ha solicitado su exclusión del registro, hasta la fecha no se ha recibido una respuesta del Ministerio de Energía y Minas (Minem).</p>
+  <p>A su vez, se han identificado 278 inscritos en el <b>Registro Integral de Formalización Minera (Reinfo)</b> dentro de sus zonas de producción, cuyos titulares no tienen ningún contrato con Poderosa. Según indicaron, pese a haber solicitado su exclusión del registro, hasta la fecha no han recibido respuesta del Ministerio de Energía y Minas (Minem).</p>
 </article>
 
+<figure class="img-ph" role="img" aria-label="Espacio reservado: Mapa de bocaminas de Poderosa (imagen pendiente)"><div>Mapa de bocaminas de Poderosa (imagen pendiente)</div></figure>
+
 <article class="story-text">
-  <h3 class="story-sub">[Intertítulo pendiente]</h3>
+  <h3 class="story-sub">El presupuesto del Estado frente al gasto privado</h3>
   <p>Para este año, el Estado asignó S/177,8 millones al programa presupuestal Reducción de la minería ilegal, el presupuesto inicial más alto desde 2022, según el Ministerio de Economía y Finanzas (MEF). Es 2,5 veces lo asignado al inicio de 2025.</p>
   <p>Sin embargo, a noviembre, el programa había ejecutado el 74,2% de su presupuesto, por debajo de lo registrado a esa misma altura en 2023 (80,2%) y 2024 (83,3%). En La Libertad, región donde se ubica Pataz, el programa empezó el año con un presupuesto inicial de S/305.000. Luego se amplió a S/29,8 millones, de los cuales se ha ejecutado el 58,8% al 3 de diciembre.</p>
   <p>Poderosa, por su parte, indicó a <b>El Comercio</b> que destina alrededor de US$40 millones al año a seguridad, unos S/136 millones. Es decir, una sola empresa gasta en proteger sus operaciones el equivalente al 74,8% de lo que el Estado destina este año a todo el programa contra la minería ilegal en el país.</p>
@@ -157,8 +163,8 @@ img{max-width:100%}
 <p class="panel-label"><b>Avance de ejecución a noviembre</b> (entre paréntesis, al cierre del año)</p>
 <div class="chart-box" id="chart-avance"></div>
 </section>
-<div class="data-note">El alto total de cada barra es el PIM (presupuesto institucional modificado): PIA más la ampliación durante el año. Para 2022-2025, el avance a noviembre se calcula sobre el PIM de cierre. 2026 con datos al 3 de diciembre. El gasto de Poderosa es una cifra aproximada declarada por la empresa, convertida a un tipo de cambio de S/3,4 por dólar.</div>
-<div class="source-note">Fuente: MEF (Consulta Amigable) y Minera Poderosa. Elaboración: ECData. Datos del programa presupuestal 0128 desde el 2022</div>
+<div class="data-note">El alto total de cada barra es el Presupuesto Institucional Modificado (PIM): el presupuesto inicial (PIA) más la ampliación durante el año. Para 2022-2025, el avance a noviembre se calcula sobre el PIM de cierre. *2026, con datos al 3 de diciembre. El gasto de Poderosa es una cifra aproximada declarada por la empresa, convertida a un tipo de cambio de S/3,4 por dólar.</div>
+<div class="source-note">Datos del programa presupuestal 0128 desde el 2022<br>Fuente: MEF (Consulta Amigable) y Minera Poderosa. Elaboración: ECData</div>
 
 <article class="story-text">
   <h3 class="story-sub">Panorama en Pataz</h3>
@@ -168,46 +174,61 @@ img{max-width:100%}
   <p>En diálogo con <b>El Comercio, Nicolás Zevallos, criminólogo y fundador del Instituto de Criminología</b>, indicó que la principal condición que ha permitido a los grupos vinculados a la minería ilegal ganar control territorial es <i>“la falta de capacidad del Estado en cuanto a temas de seguridad”</i>. <i>“Las actividades ilegales han ido apareciendo con el paso de los años, pero la presencia policial llegó después. Otro factor que indudablemente suma es el Reinfo, que es un documento que te da muchas licencias para poder operar al margen de cumplir con formalidades básicas para una actividad como la minería”</i>, dijo.</p>
   <p><i>“Las autoridades no han sabido ver la magnitud del problema que se avecinaba. Por más que todas las alertas mostraban que era un problema serio, se ha dejado que crezca hasta el punto de desbordarse. Eso es un riesgo porque puede crecer también en otros sitios”</i>, agregó.</p>
   <p>Zevallos precisó que la minería ilegal requiere de diversas actividades delictivas para funcionar, como invasiones, secuestros, asaltos, tráfico de combustible, mercurio y explosivos, venta irregular de maquinaria y actos de corrupción que facilitan su continuidad. <i>“Los asuntos vinculados a los derechos humanos también son claves, como la trata de personas, el trabajo forzoso y la explotación laboral. A ello se suman daños severos al agua, la tierra y el aire. Eso es todo lo que genera un ecosistema criminal. No es solamente un tema minero”</i>, expresó.</p>
+</article>
+
+<figure class="img-ph" role="img" aria-label="Espacio reservado: Mapa general de Pataz del Instituto de Criminología (imagen pendiente)"><div>Mapa general de Pataz del Instituto de Criminología (imagen pendiente)</div></figure>
+
+<article class="story-text">
   <p>El criminólogo explicó que la violencia ha escalado al punto de que los grupos criminales no solo atacan a los mineros formales, sino que también se enfrentan entre sí. <i>“Un criminal encuentra a otros en el mismo espacio y se matan. Es decir, se van contra Poderosa, pero también contra los mismos mineros ilegales”</i>, sostuvo.</p>
   <p>Respecto a las medidas del Estado, señaló que, pese a los estados de emergencia y los operativos policiales realizados, estos no han logrado combatir de manera efectiva esta actividad. <i>“Para poder afectar el negocio, hay que golpear la economía delictiva. Y ese trabajo, más que operativo o reactivo, es de inteligencia. Hay que investigar quiénes son los financistas y quiénes están generando el dinero en todo este proceso. Cuando el enfoque tiene un ámbito más financiero, el golpe es mucho más certero porque se entiende el corazón del negocio. En cambio, si solo te centras en el aspecto operativo, puedes desarticular una banda y van a aparecer diez porque sigue existiendo un negocio”</i>, explicó.</p>
   <p>Por ello, propuso que la estrategia se centre en labores de inteligencia que permitan identificar a los principales responsables de la cadena de financiamiento. <i>“Esas son preguntas que debería tener la capacidad de responder el sistema de inteligencia de la Policía, la Dirección General de Inteligencia del Ministerio del Interior y la Fiscalía; esto a través de un trabajo articulado”</i>, señaló.</p>
   <p><i>“Hay que entender que el modelo de negocio de esta actividad se sostiene en un atentado sistemático contra los derechos humanos. Cuando te dicen que genera empleo, no genera empleo, genera explotación. Tienes miles de chiquillos que van a la mina pensando que se van a hacer dinero y solamente terminan siendo víctimas de extorsión y trabajando en condiciones muy violentas. Y tienes también a una comunidad entera extorsionada y asustada. Es un tema de derechos humanos, y eso en el debate del Reinfo es el gran ausente”</i>, concluyó.</p>
+<p>Por otro lado, <b>Ángela Grossheim, directora ejecutiva de la Sociedad Nacional de Minería, Petróleo y Energía (SNMPE)</b>, informó a este Diario que la minería no legal afecta principalmente a través de invasiones en concesiones mineras que se encuentran en etapa de cierre. <i>“Las autoridades sancionan a las empresas por no haber culminado el cierre de minas, cuando en realidad no pueden hacerlo por estas invasiones. La capacidad del Estado para garantizar el orden interno es deficiente. Es solamente reactiva y discontinua. En Pataz es muy fuerte la violencia y conflictos estructurados”</i>, señaló.</p>
+<p>Grossheim consideró que el Estado debe fortalecer la fiscalización de la actividad minera a través de entidades como el Organismo Supervisor de la Inversión en Energía y Minería (Osinergmin), el Organismo de Evaluación y Fiscalización Ambiental (OEFA) y la Superintendencia Nacional de Fiscalización Laboral (Sunafil). <i>“Debe haber una plena trazabilidad de toda la cadena de valor minera, desde cómo se transportó hasta a quién se vendió. Al tener esa trazabilidad, vamos a reducir el espacio por el cual la minería ilegal ha crecido”</i>, explicó.</p>
 </article>
+
+<figure class="img-ph" role="img" aria-label="Espacio reservado: Imagen 1 (pendiente)"><div>Imagen 1 (pendiente)</div></figure>
 
 <article class="story-text">
 <h3 class="story-sub">Poderosa: “La minería ilegal pone en riesgo a más de 7.800 personas”</h3>
 <p>La persistencia de grupos armados que toman bocaminas por la fuerza mantiene en alerta a Minera Poderosa en Pataz. <b>Luis Vásquez, gerente de Asuntos Corporativos de la compañía</b>, cuestiona la respuesta del Estado y advierte sobre los riesgos para sus operaciones, sus trabajadores y las comunidades.</p>
-<p class="qa-q"><b>¿Cómo ha evolucionado la minería ilegal alrededor de sus operaciones?</b></p>
+<p class="qa-q"><b>- ¿Cómo ha evolucionado la minería ilegal alrededor de sus operaciones?</b></p>
 <p><i>Vale mencionar el gravísimo daño ambiental que están provocando en la zona, del que nadie se hace responsable y, peor aún, nadie controla ni interviene. La supervisión de las autoridades es nula.</i></p>
 <p><i>La evolución de los puntos donde se concentra la minería ilegal la hemos vivido con claridad al ir descubriendo las conexiones de labores ilegales hacia nuestras operaciones, que se producen a través de túneles con dirección a las áreas donde operamos, ya sea nosotros o los pequeños mineros que tienen convenio con Poderosa, con el fin de expulsar a los trabajadores, apropiarse de la zona y robarse el mineral que está allí.</i></p>
-<p class="qa-q"><b>¿Cuáles son los grupos dedicados a la minería ilegal que operan en la zona?</b></p>
+<p class="qa-q"><b>- ¿Cuáles son los grupos dedicados a la minería ilegal que operan en la zona?</b></p>
 <p><i>Estos grupos armados, con fusiles de guerra y explosivos, se apropian de bocaminas por la fuerza y operan como “parqueros”, es decir, ladrones de mineral. Se concentran en Pueblo Nuevo, Los Alisos y La Porfiria. En algunas bocaminas aparecen pintas de bandas criminales, lo que, según las autoridades, hace presumir la presencia de esas organizaciones.</i></p>
-<p class="qa-q"><b>¿Cuántos ataques armados, atentados, amenazas y sabotajes ha sufrido Minera Poderosa en los últimos años?</b></p>
+<p class="qa-q"><b>- ¿Cuántos ataques armados, atentados, amenazas y sabotajes ha sufrido Minera Poderosa en los últimos años?</b></p>
 <p><i>Además de las 44 personas asesinadas, hubo actos terroristas en contra de nuestras instalaciones, 17 torres de alta tensión dinamitadas, además de una hidroeléctrica, una subestación y dos líneas de transmisión. Los heridos son centenares, 65 de ellos graves o muy graves, la gran mayoría agentes de seguridad.</i></p>
 <p><i>La minería ilegal y la criminalidad ponen en riesgo a más de 7.800 personas que están involucradas en nuestras operaciones. Nosotros nos hemos comprometido a garantizar la seguridad de todos.</i></p>
 </article>
 
+<section class="viz viz--ancho" id="sec-cronologia" aria-labelledby="t2">
+<div class="losers-header"><h3 class="losers-title" id="t2">Los 10 últimos ataques de la minería ilegal contra Poderosa</h3><p class="losers-subtitle">Según Poderosa, desde 2022 son 44 las personas asesinadas en sus operaciones y 17 las torres de alta tensión dinamitadas.</p></div>
+<div class="legend" id="leg-cronologia"></div>
+<div class="chart-box" id="chart-sismo"></div>
+</section>
+<div class="source-note">Episodios registrados entre diciembre del 2023 y octubre del 2026<br>Fuente: Minera Poderosa. Elaboración: ECData</div>
+
 
 
 <article class="story-text">
-<p class="qa-q"><b>¿Cómo ha afectado esta problemática las operaciones de la compañía, la seguridad de sus trabajadores y las comunidades de Pataz?</b></p>
+<p class="qa-q"><b>- ¿Cómo ha afectado esta problemática las operaciones de la compañía, la seguridad de sus trabajadores y las comunidades de Pataz?</b></p>
 <p><i>El impacto en la compañía es enorme. Primero que nada, las lamentables pérdidas humanas y la afectación a las personas. Esto nos ha llevado a destinar alrededor de 40 millones de dólares al año en seguridad. Hemos pasado de 180 a más de 1.300 agentes de seguridad corporativa en los últimos cinco años. Son recursos que, en otro escenario, se podrían destinar a producción, a exploración o a proyectos con las comunidades.</i></p>
 <p><i>Aparte está el lucro cesante por el robo de mineral, pues se estima que salen de Pataz unos 7.000 volquetes al año llenos de mineral robado de nuestras operaciones.</i></p>
 <p><i>Las comunidades también son afectadas. El miedo y las amenazas o extorsiones figuran entre los principales efectos de la inseguridad en la vida diaria de los patacinos. Y mientras eso ocurre, el Estado presupuestó apenas S/ 177,8 millones para combatir la minería ilegal en 2026, el 1,8% de lo que el país recibió por canon y regalías en 2025.</i></p>
-<p class="qa-q"><b>¿Qué medidas urgentes consideran necesarias para frenar la minería ilegal y el avance del crimen organizado en Pataz?</b></p>
+<p class="qa-q"><b>- ¿Qué medidas urgentes consideran necesarias para frenar la minería ilegal y el avance del crimen organizado en Pataz?</b></p>
 <p><i>Lo hecho por el <b>Comando Unificado Pataz (CUPAZ)</b> es importante y hay que reconocerlo. Pero es insuficiente: la violencia sigue y las capturas no se sostienen. De los delincuentes detenidos, muy pocos van a prisión o siguen un proceso penal.</i></p>
 <p><i>Uno de los problemas es que el CUPAZ no está acompañado por las instituciones que deberían estar. Gracias al <b>Decreto de Urgencia N.° 006-2025</b>, en el 2025 llegaron a participar más de 350 personas de las FF. AA., la PNP, la Fiscalía, el MINEM, Sucamec, Migraciones, Sunat y Sutran, y hubo avances en las interdicciones, el control de armamento y explosivos y el seguimiento al transporte de minerales en la zona. Esa norma estuvo vigente hasta diciembre de 2025 y, posteriormente, por falta de presupuesto en las distintas instituciones, de los 110 funcionarios civiles destacados a Pataz para el control y supervisión, hoy solo quedan cerca de 20.</i></p>
 <p><i>Actualmente no hay presencia de Fiscalía, MINEM, Sucamec ni Migraciones. Lo urgente es mantener el estado de emergencia y dar presupuesto a todas esas entidades para que vuelvan a Pataz. También hay que excluir de forma acelerada a los REINFO con causal. Dicho esto, es momento de que se cierre el REINFO sin prórrogas, controlar los explosivos, exigir trazabilidad del mineral, fiscalizar las plantas de procesamiento, pues muchas compran material robado con o sin REINFO, fortalecer la inteligencia financiera y fiscal, y dotar de una división policial a Pataz y otras zonas del país que están sufriendo del mismo flagelo.</i></p>
 </article>
 
-<section class="viz viz--ancho" id="sec-cronologia" aria-labelledby="t2">
-<div class="losers-header"><h3 class="losers-title" id="t2">Los 10 últimos ataques de la minería ilegal contra Minera Poderosa</h3><p class="losers-subtitle">La compañía ha denunciado reiterados ataques armados, sabotajes y ocupaciones ilegales en sus operaciones en Pataz.</p></div>
-<div class="legend" id="leg-cronologia"></div>
-<div class="chart-box" id="chart-sismo"></div>
-  <ol class="tl" id="tl-list"></ol>
+
+
+<section class="viz viz--ancho" id="sec-eventos" aria-labelledby="t3">
+<div class="losers-header"><h3 class="losers-title" id="t3">Cronología de los ataques</h3><p class="losers-subtitle">La compañía ha denunciado reiterados ataques armados, sabotajes y ocupaciones ilegales en sus operaciones en Pataz.</p></div>
+<ol class="tl" id="tl-list"></ol>
 </section>
-<div class="data-note">La cronología recoge los principales episodios denunciados por la empresa: 28 fallecidos y 6 torres derribadas. De ellos, los 3 fallecidos de diciembre de 2025 eran mineros ilegales que se enfrentaron entre bandas. Según Poderosa, desde 2022 son 44 las personas asesinadas en sus operaciones y 17 las torres de alta tensión dinamitadas. Las fechas son mensuales, salvo el ataque del 6 de octubre de 2026.</div>
-<div class="source-note">Fuente: Minera Poderosa. Elaboración: ECData. Episodios registrados entre diciembre del 2023 y octubre del 2026</div>
+<div class="source-note">Episodios registrados entre diciembre del 2023 y octubre del 2026<br>Fuente: Minera Poderosa. Elaboración: ECData</div>
 
 <footer class="special-credits-black"><div class="credits-logo-container"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN0AAAAkCAYAAAANWT/LAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAylpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDEwLjAtYzAwMCA3OS5kMDRjYzE2OTgsIDIwMjUvMDcvMDItMTI6MTg6MTMgICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCAyNy4yIChNYWNpbnRvc2gpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjU3RTEyMDREREVBOTExRjA4RTM2REUyRTk3OUMyMzg4IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjU3RTEyMDRFREVBOTExRjA4RTM2REUyRTk3OUMyMzg4Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6NTdFMTIwNEJERUE5MTFGMDhFMzZERTJFOTc5QzIzODgiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6NTdFMTIwNENERUE5MTFGMDhFMzZERTJFOTc5QzIzODgiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4M30CfAAAIRElEQVR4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" alt="Logo El Comercio"><div class="copyright-text">© El Comercio 2026</div></div></footer>
 <div id="tip" role="status" aria-live="polite"></div>
@@ -443,13 +464,14 @@ function drawPresupuesto(){
 
 function drawAvance(x,ml,W,mob){
  const el=$('#chart-avance');el.innerHTML='';
- const H=mob?165:150,m={t:mob?28:44,b:mob?28:10};
+ const H=mob?185:172,m={t:mob?28:44,b:mob?48:32};
  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Avance de ejecución a noviembre de cada año, con el avance al cierre entre paréntesis');
  const y=d3.scaleLinear().domain([60,90]).range([H-m.b,m.t]),tv=[60,70,80,90];
  svg.append('g').attr('class','grid').attr('transform',`translate(${ml},0)`).call(d3.axisLeft(y).tickValues(tv).tickSize(-(W-ml-8)).tickFormat(''));
  svg.append('g').attr('class','ax').attr('transform',`translate(${ml},0)`).call(d3.axisLeft(y).tickValues(tv).tickFormat(v=>v+'%')).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('line').remove());
  const pts=P.map((d,i)=>({c:cats[i],d,px:x(cats[i])+x.bandwidth()/2,py:y(d.avance_nov)}));
  svg.append('path').attr('d',d3.line().x(p=>p.px).y(p=>p.py)(pts)).attr('fill','none').attr('stroke',C.dark).attr('stroke-width',2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+ pts.forEach(p=>svg.append('text').attr('class','ax-yr').attr('x',p.px).attr('y',H-6).attr('text-anchor','middle').text(p.c));
  pts.forEach(p=>{
   svg.append('circle').attr('cx',p.px).attr('cy',p.py).attr('r',4.5).attr('fill',C.dark).attr('stroke',C.panel).attr('stroke-width',2);
   svg.append('text').attr('class','vl').attr('x',p.px).attr('y',mob?p.py-11:p.py-28).attr('text-anchor','middle').text(f1(p.d.avance_nov)+'%');
@@ -466,10 +488,10 @@ const E=DATA.eventos.map((e,i)=>{const[yy,mm]=e.fecha.split('-').map(Number);ret
 const cuando=e=>e.fecha==='2026-10'?'6 de octubre de 2026':`${MES[e.m]} de ${e.y}`;
 const pyl=(c,s)=>`<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1L1.5 13M6 1L10.5 13M3 8.5H9M2.2 11H9.8" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
 legend('#leg-cronologia',[
- [`<i class="dt" style="background:${C.rust}"></i>`,'Fallecido'],
- [`<i class="ho"></i>`,'Herido'],
- [`<i class="dt" style="background:${C.g3}"></i>`,'Fallecido en enfrentamiento entre bandas ilegales'],
- [pyl(C.dark),'Torre de alta tensión derribada']]);
+ [`<i class="dt" style="background:${C.rust}"></i>`,'Fallecidos (personal formal)'],
+ [`<i class="ho"></i>`,'Heridos'],
+ [`<i class="dt" style="background:${C.g3}"></i>`,'Fallecidos en enfrentamientos entre mineros ilegales'],
+ [pyl(C.dark),'Torres de alta tensión derribadas']]);
 
 const bits=e=>{const b=[];if(e.fallecidos)b.push([e.fallecidos+(e.fallecidos===1?' fallecido':' fallecidos'),'r']);if(e.heridos)b.push([e.heridos+' heridos','r']);
  if(e.afectados)b.push([e.afectados+' atendidos por gaseamiento','']);if(e.torres)b.push([e.torres+(e.torres===1?' torre derribada':' torres derribadas'),'']);return b};
@@ -495,7 +517,9 @@ function drawSismo(){
  svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',base).attr('y2',base).attr('stroke',C.fg).attr('stroke-width',1.5);
  d3.timeMonth.range(new Date(2023,10,1),new Date(2026,11,2)).forEach(d=>{const yr=d.getMonth()===0;
   svg.append('line').attr('x1',x(d)).attr('x2',x(d)).attr('y1',base-(yr?6:2)).attr('y2',base+(yr?6:2)).attr('stroke',yr?C.fg:C.g4).attr('stroke-width',yr?1.5:1);
-  if(yr)svg.append('text').attr('class','vl').attr('x',x(d)).attr('y',H-6).attr('text-anchor','middle').text(d.getFullYear())});
+  });
+ [2023,2024,2025,2026].forEach(yy=>{const a=Math.max(x.domain()[0],new Date(yy,0,1)),b=Math.min(x.domain()[1],new Date(yy+1,0,1));
+  svg.append('text').attr('class','vl').attr('x',(x(a)+x(b))/2).attr('y',H-6).attr('text-anchor','middle').text(yy)});
  E.forEach(e=>{
   const cx=x(e.date),g=svg.append('g').attr('class','ev').datum(e.i),col=e.tipo==='bandas'?C.g3:C.rust;let k=0;
   for(let j=0;j<e.fallecidos;j++,k++)g.append('circle').attr('class','pb').attr('cx',cx).attr('cy',base-6-r-k*step).attr('r',r).attr('fill',col);
