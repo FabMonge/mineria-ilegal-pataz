@@ -4,6 +4,7 @@
 <title>Minería ilegal en Pataz</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="robots" content="noindex,nofollow">
 <style>
 /* Especial ECData · Minería ilegal en Pataz.
@@ -486,7 +487,7 @@ function moveTip(e){const p0=e.touches?e.touches[0]:e,p=14;let x=p0.clientX+p,y=
   if(x+r.width>innerWidth-8)x=p0.clientX-r.width-p;if(y+r.height>innerHeight-8)y=p0.clientY-r.height-p;
   tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
 function hideTip(){tip.classList.remove('on')}
-document.addEventListener('touchstart',e=>{if(!e.target.closest('.hit'))hideTip()},{passive:true});
+document.addEventListener('touchstart',e=>{if(!e.target.closest('.hit')){hideTip();const s=document.querySelector('#chart-sismo');if(s){s.classList.remove('hov');s.querySelectorAll('.ev.on').forEach(g=>g.classList.remove('on'))}}},{passive:true});
 function legend(id,items){$(id).innerHTML=items.map(i=>`<span>${i[0]}${i[1]}</span>`).join('')}
 
 /* ---------- Presupuesto ---------- */
@@ -572,8 +573,7 @@ list.innerHTML=E.slice().reverse().map(e=>{
  const meta=bits(e).map(b=>b[1]?`<b>${b[0]}</b>`:b[0]).join(' · ');
  return `<li id="ev-${e.i}" class="t-${e.tipo}"><div class="when"><span class="m">${mes}</span><span class="y">${e.y}</span><div class="marks" aria-hidden="true">${mk.join('')}</div></div><div><p class="ttl">${e.titulo}</p><p class="txt">${e.texto}</p><p class="meta">${meta}</p>${e.cita?`<p class="quote"><span class="who">La empresa señaló:</span> ${e.cita}</p>`:''}</div></li>`}).join('');
 
-function focus(i,on){const el=$('#chart-sismo');el.classList.toggle('hov',on);d3.selectAll('#chart-sismo .ev').classed('on',d=>on&&d===i);
- list.classList.toggle('hov',on);list.querySelectorAll('li').forEach(li=>li.classList.toggle('on',on&&li.id==='ev-'+i))}
+function focus(i,on){const el=$('#chart-sismo');el.classList.toggle('hov',on);d3.selectAll('#chart-sismo .ev').classed('on',d=>on&&d===i)}
 function pylon(g,cx,cy,s){g.append('path').attr('class','pb').attr('d',`M${cx},${cy-s} L${cx-s*.45},${cy+s} M${cx},${cy-s} L${cx+s*.45},${cy+s} M${cx-s*.3},${cy+s*.15} H${cx+s*.3} M${cx-s*.4},${cy+s*.6} H${cx+s*.4}`)
  .attr('stroke',C.dark).attr('stroke-width',1.6).attr('fill','none').attr('stroke-linecap','round')}
 
@@ -601,7 +601,7 @@ function drawSismo(){
   g.append('rect').attr('class','hit').attr('x',cx-hw/2).attr('y',0).attr('width',hw).attr('height',H-18)
    .on('mouseenter touchstart',ev=>{focus(e.i,true);showTip(`<strong>${cuando(e)}</strong>${e.titulo}<br>${bits(e).map(b=>b[0]).join(' · ')}`,ev)})
    .on('mousemove',moveTip).on('mouseleave',()=>{focus(e.i,false);hideTip()})
-   .on('click',()=>{const li=$('#ev-'+e.i);li.scrollIntoView({behavior:'smooth',block:'center'});focus(e.i,true);setTimeout(()=>focus(e.i,false),1800)});
+   ;
  });
  if(!mob){
   const note=(e,lines)=>{const cx=x(e.date),k=e.fallecidos+e.heridos,yt=base-6-r-(k-1)*step;
