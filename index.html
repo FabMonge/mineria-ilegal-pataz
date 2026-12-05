@@ -481,7 +481,7 @@ function legend(id,items){$(id).innerHTML=items.map(i=>`<span>${i[0]}${i[1]}</sp
 
 /* ---------- Presupuesto ---------- */
 const P=DATA.presupuesto, pod=DATA.poderosa;
-const cats=P.map(d=>d.anio===2026?'2026*':String(d.anio)).concat(['Poderosa']);
+const cats=P.map(d=>String(d.anio)).concat(['Poderosa']);
 legend('#leg-presupuesto',[
  [`<i style="background:${C.sand}"></i>`,'PIA (presupuesto inicial)'],
  [`<i style="background:${C.dark}"></i>`,'Ampliación durante el año (PIM − PIA)'],
@@ -513,7 +513,7 @@ function drawPresupuesto(){
    .on('mousemove',moveTip).on('mouseleave',()=>{g.classed('on',false);hov(false);hideTip()});
  });
  const g=svg.append('g').attr('class','ev'),bx=x('Poderosa')+off,yp=y(pod.soles_mill);
- svg.insert('line','.ev').attr('x1',x('2026*')+off).attr('x2',bx).attr('y1',yp).attr('y2',yp).attr('stroke',C.rust).attr('stroke-width',1).attr('stroke-dasharray','3 3');
+ svg.insert('line','.ev').attr('x1',x('2026')+off).attr('x2',bx).attr('y1',yp).attr('y2',yp).attr('stroke',C.rust).attr('stroke-width',1).attr('stroke-dasharray','3 3');
  g.append('path').attr('class','pb').attr('d',top(bx,y(pod.soles_mill),bw,y(0)-y(pod.soles_mill))).attr('fill',C.rust);
  g.append('text').attr('class','vl').attr('x',bx+bw/2).attr('y',y(pod.soles_mill)-8).attr('text-anchor','middle').text('S/'+f1(pod.soles_mill));
  g.append('rect').attr('class','hit').attr('x',x('Poderosa')).attr('y',m.t-22).attr('width',x.bandwidth()).attr('height',H-m.b-m.t+22)
